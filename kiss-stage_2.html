@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KISS – Brésil ou Japon ?</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --ink: #1a1a2e;
+    --br: #2d6a4f;
+    --br-light: #d8f3dc;
+    --jp: #9b2335;
+    --jp-light: #fce4e8;
+    --keep: #2d6a4f;
+    --improve: #e07b39;
+    --start: #3a5a8a;
+    --stop: #9b2335;
+    --border: #d4c9b0;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 40px 24px 60px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+
+  header h1 span.br { color: var(--br); }
+  header h1 span.jp { color: var(--jp); }
+
+  header p {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: #666;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px 26px 24px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+  }
+
+  .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .keep .badge   { background: #d8f3dc; }
+  .improve .badge { background: #fde8d4; }
+  .start .badge  { background: #dce8f5; }
+  .stop .badge   { background: #fce4e8; }
+
+  .card-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .keep h2   { color: var(--keep); }
+  .improve h2 { color: var(--improve); }
+  .start h2  { color: var(--start); }
+  .stop h2   { color: var(--stop); }
+
+  .card-header .subtitle {
+    font-size: 0.78rem;
+    color: #888;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .points {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .point {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #333;
+  }
+
+  .flag {
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .keep .dot   { background: var(--keep); }
+  .improve .dot { background: var(--improve); }
+  .start .dot  { background: var(--start); }
+  .stop .dot   { background: var(--stop); }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0;
+    opacity: 0.5;
+  }
+
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 36px auto 0;
+    max-width: 960px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #555;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KISS — <span class="br">Brésil</span> ou <span class="jp">Japon</span> ?</h1>
+  <p>Analyse de mon choix de stage à l'étranger</p>
+</header>
+
+<div class="grid">
+
+  <!-- KEEP -->
+  <div class="card keep">
+    <div class="card-header">
+      <div class="badge">✦</div>
+      <div>
+        <h2>Keep</h2>
+        <div class="subtitle">Ce que j'aime déjà dans mes critères</div>
+      </div>
+    </div>
+    <div class="points">
+      <div class="point">
+        <span class="flag">🇧🇷</span>
+        <span class="dot"></span>
+        <span>La chaleur humaine et la culture festive du Brésil m'attire vraiment, c'est authentique</span>
+      </div>
+      <div class="point">
+        <span class="flag">🇯🇵</span>
+        <span class="dot"></span>
+        <span>La rigueur et l'excellence professionnelle japonaise correspondent à ce que je veux apprendre</span>
+      </div>
+      <div class="divider"></div>
+      <div class="point">
+        <span class="flag">🌍</span>
+        <span class="dot"></span>
+        <span>Dans les deux cas, l'expérience interculturelle est un vrai plus pour mon CV et ma vision du monde</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPROVE -->
+  <div class="card improve">
+    <div class="card-header">
+      <div class="badge">◎</div>
+      <div>
+        <h2>Improve</h2>
+        <div class="subtitle">Ce que je dois mieux analyser avant de décider</div>
+      </div>
+    </div>
+    <div class="points">
+      <div class="point">
+        <span class="flag">💼</span>
+        <span class="dot"></span>
+        <span>Je dois mieux analyser le contenu réel des missions pour savoir lequel est vraiment plus formateur</span>
+      </div>
+      <div class="point">
+        <span class="flag">💬</span>
+        <span class="dot"></span>
+        <span>Je dois évaluer honnêtement mon niveau de langue dans chaque pays et ce que ça implique au quotidien</span>
+      </div>
+      <div class="point">
+        <span class="flag">💸</span>
+        <span class="dot"></span>
+        <span>Je dois comparer concrètement le coût de la vie, le logement et la sécurité avant de trancher</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STOP -->
+  <div class="card stop">
+    <div class="card-header">
+      <div class="badge">✕</div>
+      <div>
+        <h2>Stop</h2>
+        <div class="subtitle">Les mauvaises raisons qui influencent mon choix</div>
+      </div>
+    </div>
+    <div class="points">
+      <div class="point">
+        <span class="flag">📸</span>
+        <span class="dot"></span>
+        <span>Choisir pour les photos et le contenu Instagram, l'esthétique du pays ne devrait pas peser si lourd</span>
+      </div>
+      <div class="point">
+        <span class="flag">👥</span>
+        <span class="dot"></span>
+        <span>L'avis de mes amis ou famille sur le pays "le plus cool", c'est mon stage, pas le leur</span>
+      </div>
+      <div class="point">
+        <span class="flag">😨</span>
+        <span class="dot"></span>
+        <span>Éviter le pays qui me fait le plus peur, la peur n'est pas un bon critère de décision</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- START -->
+  <div class="card start">
+    <div class="card-header">
+      <div class="badge">→</div>
+      <div>
+        <h2>Start</h2>
+        <div class="subtitle">Ce que je n'ai pas encore fait pour me décider</div>
+      </div>
+    </div>
+    <div class="points">
+      <div class="point">
+        <span class="flag">🎓</span>
+        <span class="dot"></span>
+        <span>Je dois contacter des étudiants qui ont déjà fait un stage dans ces deux pays pour avoir un vrai retour d'expérience</span>
+      </div>
+      <div class="point">
+        <span class="flag">📋</span>
+        <span class="dot"></span>
+        <span>Je dois lister mes objectifs professionnels précis et voir lequel des deux stages y répond le mieux</span>
+      </div>
+      <div class="point">
+        <span class="flag">🗺️</span>
+        <span class="dot"></span>
+        <span>Je dois me projeter concrètement et imaginer laquelle de ces deux expériences me rendra plus fière dans un an</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--keep)"></div> Keep</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--improve)"></div> Improve</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--stop)"></div> Stop</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--start)"></div> Start</div>
+</div>
+
+</body>
+</html>
